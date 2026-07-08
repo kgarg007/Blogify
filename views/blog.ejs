@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title><%= blog.title %> | Blogify</title>
+</head>
+
+<body>
+
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-5 mb-5">
+
+        <!-- Blog Title -->
+        <h1 class="text-center fw-bold">
+            <%= blog.title %>
+        </h1>
+
+        <!-- Author -->
+        <div class="d-flex justify-content-center align-items-center mt-4">
+
+            <img
+                src="<%= blog.createdBy.profileImageURL || '/images/default.png' %>"
+                class="rounded-circle shadow-sm"
+                alt="Author"
+                style="width:60px;height:60px;object-fit:cover;"
+            >
+
+            <div class="ms-3">
+
+                <h5 class="mb-1">
+                    <%= blog.createdBy.fullName %>
+                </h5>
+
+                <small class="text-muted">
+                    Published on
+                    <%= new Date(blog.createdAt).toDateString() %>
+                    •
+                    <%= Math.max(1, Math.ceil(blog.body.split(' ').length / 200)) %> min read
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- Cover Image -->
+
+        <div class="text-center mt-5">
+
+            <img
+                src="<%= blog.coverImageURL %>"
+                class="img-fluid rounded shadow"
+                alt="Blog Cover"
+                style="max-width:850px;width:100%;max-height:500px;object-fit:cover;"
+            >
+
+        </div>
+
+        <!-- Blog Content -->
+
+        <div
+            class="mx-auto mt-5"
+            style="
+                max-width:900px;
+                white-space:pre-wrap;
+                word-break:break-word;
+                line-height:2;
+                font-size:18px;
+                text-align:justify;
+            "
+        >
+
+            <%= blog.body %>
+
+        </div>
+
+    </div>
+
+    <!-- Comments -->
+
+    <% comments.forEach(comment => { %>
+
+<div
+    class="card border-0 shadow-sm mb-3"
+    style="
+        border-radius:16px;
+    "
+>
+
+    <div
+        class="card-body"
+        style="
+            padding:20px;
+        "
+    >
+
+        <div
+            style="
+                display:flex;
+                align-items:flex-start;
+                gap:15px;
+            "
+        >
+
+            <img
+                src="<%= comment.createdBy.profileImageURL || '/images/default.png' %>"
+                alt="User"
+                class="rounded-circle shadow-sm"
+                style="
+                    width:50px;
+                    height:50px;
+                    object-fit:cover;
+                    flex-shrink:0;
+                "
+            >
+
+            <div style="flex:1;">
+
+                <h6
+                    class="fw-bold mb-1"
+                    style="
+                        font-size:18px;
+                    "
+                >
+                    <%= comment.createdBy.fullName %>
+                </h6>
+
+                <small
+                    class="text-muted"
+                    style="
+                        font-size:14px;
+                    "
+                >
+                    <%= new Date(comment.createdAt).toLocaleDateString("en-IN",{
+                        day:"numeric",
+                        month:"short",
+                        year:"numeric"
+                    }) %>
+                </small>
+
+                <p
+                    class="mb-0 mt-3"
+                    style="
+                        font-size:16px;
+                        line-height:1.8;
+                        color:#444;
+                        white-space:pre-wrap;
+                        word-break:break-word;
+                    "
+                >
+                    <%= comment.content %>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<% }) %>
